@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARTERINHAS CLUBE CULTURA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body { 
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+            color: #fff;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 { font-size: 1.5rem; margin-bottom: 25px; font-weight: 700; letter-spacing: 1px; }
+
+        .select-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        select {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            font-size: 16px;
+            font-weight: 600;
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .btn-view {
+            background: #00d2ff;
+            background: -webkit-linear-gradient(to right, #3a7bd5, #00d2ff);
+            background: linear-gradient(to right, #3a7bd5, #00d2ff);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            width: 100%;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+        }
+
+        .btn-view:active { transform: scale(0.98); }
+
+        #areaResultado {
+            margin-top: 30px;
+            display: none; /* Escondido inicialmente */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            border: 4px solid white;
+            cursor: pointer;
+        }
+
+        .btn-fullscreen {
+            margin-top: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid white;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .footer-text { font-size: 10px; margin-top: 20px; opacity: 0.7; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>CARTERINHAS<br>CLUBE CULTURA</h1>
+    
+    <div class="select-box">
+        <select id="listaNomes">
+            <option value="" disabled selected>Escolha seu nome...</option>
+            <option value="leonardo.png">LEONARDO COSTA</option>
+            <option value="renata.png">RENATA UNGER LAVOR</option>
+            <option value="luisa.png">LUISA LAVOR COSTA</option>
+            <option value="bruno.png">BRUNO COSTA</option>
+        </select>
+    </div>
+
+    <button class="btn-view" onclick="mostrarCarterinha()">VISUALIZAR CARTERINHA</button>
+
+    <div id="areaResultado">
+        <img id="fotoExibida" onclick="abrirFullscreen()" title="Clique para ampliar">
+        <button class="btn-fullscreen" onclick="abrirFullscreen()">Clique na foto para tela cheia</button>
+    </div>
+
+    <div class="footer-text">Acesso Restrito a Sócios</div>
+</div>
+
+<script>
+    function mostrarCarterinha() {
+        const nomeArquivo = document.getElementById('listaNomes').value;
+        const areaResultado = document.getElementById('areaResultado');
+        const imgElemento = document.getElementById('fotoExibida');
+
+        if (nomeArquivo) {
+            imgElemento.src = nomeArquivo;
+            areaResultado.style.display = "block";
+            // Scroll suave para mostrar a foto no celular
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        } else {
+            alert("Por favor, selecione um nome na lista.");
+        }
+    }
+
+    function abrirFullscreen() {
+        const img = document.getElementById('fotoExibida');
+        if (img.requestFullscreen) {
+            img.requestFullscreen();
+        } else if (img.webkitRequestFullscreen) {
+            img.webkitRequestFullscreen(); // Safari
+        }
+    }
+</script>
+
+</body>
+</html>
